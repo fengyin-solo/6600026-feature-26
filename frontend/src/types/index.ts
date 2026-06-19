@@ -29,3 +29,31 @@ export interface GCContent {
   position: number;
   gc: number;
 }
+
+export interface AlignmentHistory {
+  id: string;
+  seq1Id: string;
+  seq2Id: string;
+  seq1Name: string;
+  seq2Name: string;
+  algorithm: 'nw' | 'sw';
+  result: AlignmentResult;
+  createdAt: number;
+}
+
+export interface GCHistory {
+  id: string;
+  seqId: string;
+  seqName: string;
+  windowSize: number;
+  data: GCContent[];
+  createdAt: number;
+}
+
+export interface PhyloTreeHistory {
+  id: string;
+  seqCount: number;
+  seqNames: string[];
+  tree: PhyloNode;
+  createdAt: number;
+}

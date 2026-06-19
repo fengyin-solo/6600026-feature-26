@@ -150,8 +150,23 @@ function handleLoadMock() {
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Alignment Section -->
         <section class="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
-          <div class="px-4 py-2 bg-gray-800 border-b border-gray-700">
+          <div class="px-4 py-2 bg-gray-800 border-b border-gray-700 flex items-center justify-between">
             <h2 class="text-sm font-semibold text-gray-300">序列比对</h2>
+            <div class="flex items-center gap-2">
+              <select
+                v-if="store.alignmentHistory.length > 0"
+                :value="store.activeAlignmentId"
+                @change="store.switchAlignmentHistory(($event.target as HTMLSelectElement).value)"
+                class="px-2 py-1 bg-gray-900 border border-gray-600 rounded text-xs text-gray-300 focus:outline-none focus:border-emerald-500 max-w-48"
+              >
+                <option v-for="(h, idx) in store.alignmentHistory" :key="h.id" :value="h.id">
+                  #{{ store.alignmentHistory.length - idx }} {{ h.seq1Name }} vs {{ h.seq2Name }} ({{ h.algorithm === 'nw' ? 'NW' : 'SW' }})
+                </option>
+              </select>
+              <span v-if="store.alignmentHistory.length > 0" class="text-xs text-gray-500">
+                {{ store.alignmentHistory.length }} 条记录
+              </span>
+            </div>
           </div>
           <div class="p-4 space-y-3">
             <!-- Controls -->
@@ -206,8 +221,23 @@ function handleLoadMock() {
 
         <!-- GC Content Section -->
         <section class="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
-          <div class="px-4 py-2 bg-gray-800 border-b border-gray-700">
+          <div class="px-4 py-2 bg-gray-800 border-b border-gray-700 flex items-center justify-between">
             <h2 class="text-sm font-semibold text-gray-300">GC含量分析</h2>
+            <div class="flex items-center gap-2">
+              <select
+                v-if="store.gcHistory.length > 0"
+                :value="store.activeGcId"
+                @change="store.switchGcHistory(($event.target as HTMLSelectElement).value)"
+                class="px-2 py-1 bg-gray-900 border border-gray-600 rounded text-xs text-gray-300 focus:outline-none focus:border-emerald-500 max-w-40"
+              >
+                <option v-for="(h, idx) in store.gcHistory" :key="h.id" :value="h.id">
+                  #{{ store.gcHistory.length - idx }} {{ h.seqName }} ({{ h.windowSize }}bp)
+                </option>
+              </select>
+              <span v-if="store.gcHistory.length > 0" class="text-xs text-gray-500">
+                {{ store.gcHistory.length }} 条记录
+              </span>
+            </div>
           </div>
           <div class="p-4 space-y-3">
             <div class="flex items-center gap-3">
@@ -253,7 +283,22 @@ function handleLoadMock() {
       <!-- Phylogenetic Tree Section -->
       <section class="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
         <div class="px-4 py-2 bg-gray-800 border-b border-gray-700 flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-gray-300">系统发育树</h2>
+          <div class="flex items-center gap-3">
+            <h2 class="text-sm font-semibold text-gray-300">系统发育树</h2>
+            <select
+              v-if="store.phyloTreeHistory.length > 0"
+              :value="store.activePhyloTreeId"
+              @change="store.switchPhyloTreeHistory(($event.target as HTMLSelectElement).value)"
+              class="px-2 py-1 bg-gray-900 border border-gray-600 rounded text-xs text-gray-300 focus:outline-none focus:border-purple-500 max-w-48"
+            >
+              <option v-for="(h, idx) in store.phyloTreeHistory" :key="h.id" :value="h.id">
+                #{{ store.phyloTreeHistory.length - idx }} {{ h.seqCount }}条序列
+              </option>
+            </select>
+            <span v-if="store.phyloTreeHistory.length > 0" class="text-xs text-gray-500">
+              {{ store.phyloTreeHistory.length }} 条记录
+            </span>
+          </div>
           <button
             @click="handleBuildTree"
             :disabled="isBuildingTree || store.sequences.length < 2"
